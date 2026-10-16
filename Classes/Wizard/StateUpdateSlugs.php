@@ -26,6 +26,11 @@ use Oktopuce\SiteGenerator\Domain\Repository\PagesRepository;
  */
 class StateUpdateSlugs extends StateBase implements SiteGeneratorStateInterface
 {
+    public function __construct(private readonly CacheManager $cacheManager)
+    {
+        parent::__construct();
+    }
+
     /**
      * Update slugs for new tree structure.
      */
@@ -44,9 +49,7 @@ class StateUpdateSlugs extends StateBase implements SiteGeneratorStateInterface
     {
         // First flush all caches because slug parts are taken from 'cache_runtime'
         // but it's not possible to clear only 'cache_runtime' : no group associated to it
-        /** @var CacheManager $runtimeCache */
-        $runtimeCache = GeneralUtility::makeInstance(CacheManager::class);
-        $runtimeCache->flushCaches();
+        $this->cacheManager->flushCaches();
 
         /** @var SlugHelper $slugHelper */
         $slugConf = $GLOBALS['TCA']['pages']['columns']['slug']['config'];

@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Oktopuce\SiteGenerator\Controller;
 
+use TYPO3\CMS\Backend\Template\Components\ComponentFactory;
 use TYPO3\CMS\Backend\Template\ModuleTemplate;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
@@ -76,7 +77,9 @@ class SiteGeneratorController extends ActionController
         protected readonly SiteGeneratorWizard $siteGeneratorWizard,
         protected readonly IconFactory $iconFactory,
         private readonly PageRenderer $pageRenderer,
-        private readonly SiteFinder $siteFinder
+        private readonly SiteFinder $siteFinder,
+        private readonly ComponentFactory $componentFactory,
+        private readonly UriBuilder $beUriBuilder
     ) {}
 
     /**
@@ -89,9 +92,6 @@ class SiteGeneratorController extends ActionController
 
         $this->overrideSettingsWithPageTsConfig();
 
-        // Get translations
-        $this->getLanguageService()->includeLLFile('EXT:site_generator/Resources/Private/Language/locallang.xlf');
-
         // Store DTO data from form
         $this->storeDtoData();
 
@@ -103,9 +103,9 @@ class SiteGeneratorController extends ActionController
 
         // Add JS labels
         $this->pageRenderer->addInlineLanguageLabelArray([
-            'alert' => $this->getLanguageService()->sL('LLL:EXT:site_generator/Resources/Private/Language/backend.xlf:alert'),
-            'mandatory_fields' => $this->getLanguageService()->sL('LLL:EXT:site_generator/Resources/Private/Language/backend.xlf:allfieldsMandatory'),
-            'ok' => $this->getLanguageService()->sL('LLL:EXT:core/Resources/Private/Language/locallang_common.xlf:ok'),
+            'alert' => $this->getLanguageService()->sL('site_generator.backend:alert'),
+            'mandatory_fields' => $this->getLanguageService()->sL('site_generator.backend:allfieldsMandatory'),
+            'ok' => $this->getLanguageService()->sL('core.common:ok'),
         ]);
     }
 
@@ -325,9 +325,7 @@ class SiteGeneratorController extends ActionController
      */
     public function buildUriFromRoute(string $name, array $parameters = []): string
     {
-        /** @var UriBuilder $uriBuilder */
-        $uriBuilder = GeneralUtility::makeInstance(UriBuilder::class);
-        return (string) $uriBuilder->buildUriFromRoute($name, $parameters);
+        return (string) $this->beUriBuilder->buildUriFromRoute($name, $parameters);
     }
 
     protected function addDocHeaderBackButton(ModuleTemplate $view): void
@@ -340,7 +338,7 @@ class SiteGeneratorController extends ActionController
         // @TODO For V12 compatibility, should be remove when V12 compatibility won't be supported
         $iconSize = class_exists(IconSize::class) ? IconSize::SMALL : 'small';
 
-        $viewButton = $buttonBar->makeLinkButton()
+        $viewButton = $this->componentFactory->createLinkButton()
             ->setHref($this->conf['returnurl'])
             ->setTitle($lang->sL($label))
             ->setShowLabelText(true)
@@ -362,7 +360,7 @@ class SiteGeneratorController extends ActionController
 
         $pageAccess = BackendUtility::readPageAccess($this->id, $this->getBackendUser()->getPagePermsClause(Permission::PAGE_SHOW));
         if ($pageAccess !== []) {
-            $view->getDocHeaderComponent()->setMetaInformation($pageAccess);
+            $view->getDocHeaderComponent()->setPageBreadcrumb($pageAccess);
         }
         return $view;
     }

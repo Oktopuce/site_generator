@@ -17,10 +17,13 @@ use Doctrine\DBAL\Exception;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\QueryBuilder;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-class SysTemplateRepository
+readonly class SysTemplateRepository
 {
+    public function __construct(private ConnectionPool $connectionPool)
+    {
+    }
+
     /**
      * Find a systemplate by pid (consider there's only one template).
      *
@@ -67,9 +70,6 @@ class SysTemplateRepository
      */
     public function getQueryBuilder(): QueryBuilder
     {
-        /** @var ConnectionPool $pool */
-        $pool = GeneralUtility::makeInstance(ConnectionPool::class);
-        return $pool->getQueryBuilderForTable('sys_template');
+        return $this->connectionPool->getQueryBuilderForTable('sys_template');
     }
-
 }
