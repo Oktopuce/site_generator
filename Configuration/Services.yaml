@@ -47,6 +47,10 @@ services:
     public: true
     shared: false
 
+  Oktopuce\SiteGenerator\Wizard\StateUpdateSlugs:
+    public: true
+    shared: false
+
   Oktopuce\SiteGenerator\Controller\SiteGeneratorController:
     public: true
     shared: false

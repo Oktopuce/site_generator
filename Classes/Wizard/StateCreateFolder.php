@@ -15,8 +15,8 @@ namespace Oktopuce\SiteGenerator\Wizard;
 
 use TYPO3\CMS\Core\Resource\Exception\InsufficientFolderAccessPermissionsException;
 use TYPO3\CMS\Core\Resource\Exception\InsufficientFolderWritePermissionsException;
+use TYPO3\CMS\Core\Resource\StorageRepository;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Core\Resource\ResourceFactory;
 use Psr\Log\LogLevel;
 use Oktopuce\SiteGenerator\Dto\BaseDto;
 use Exception;
@@ -27,7 +27,7 @@ use RuntimeException;
  */
 class StateCreateFolder extends StateBase implements SiteGeneratorStateInterface
 {
-    public function __construct(readonly protected ResourceFactory $resourceFactory)
+    public function __construct(readonly protected StorageRepository $storageRepository)
     {
         parent::__construct();
     }
@@ -60,7 +60,7 @@ class StateCreateFolder extends StateBase implements SiteGeneratorStateInterface
         $subFolderNames = GeneralUtility::trimExplode(',', $siteData->getSubFolderNames(), true);
 
         if ($storageUid !== 0) {
-            $storage = $this->resourceFactory->getStorageObject($storageUid);
+            $storage = $this->storageRepository->getStorageObject($storageUid);
 
             try {
                 $currentFolder = $baseFolderName;
@@ -71,7 +71,7 @@ class StateCreateFolder extends StateBase implements SiteGeneratorStateInterface
                     $siteData->addMessage($this->translate('generate.success.folderCreated', [$currentFolder]));
                 } else {
                     $baseFolder = $storage->getFolder($baseFolderName);
-                    if (!empty($baseFolderName) && $baseFolder !== null) {
+                    if (!empty($baseFolderName)) {
                         // @extensionScannerIgnoreLine
                         $siteData->addMessage($this->translate('generate.success.folderExist', [$currentFolder]));
                     }

@@ -40,6 +40,10 @@ class SiteGeneratorWizard
      */
     protected array $settings = [];
 
+    public function __construct(private readonly Context $context)
+    {
+    }
+
     /**
      * Get extension settings from TypoScript.
      */
@@ -78,9 +82,7 @@ class SiteGeneratorWizard
         $this->siteData = $siteData;
 
         // Force wizard with admin rights
-        /** @var Context $context */
-        $context = GeneralUtility::makeInstance(Context::class);
-        $saveBeUserAdmin = $context->getPropertyFromAspect('backend.user', 'isAdmin');
+        $saveBeUserAdmin = $this->context->getPropertyFromAspect('backend.user', 'isAdmin');
 
         // Don't know how to change it with aspect in Typo3 V9
         $GLOBALS['BE_USER']->user['admin'] = true;

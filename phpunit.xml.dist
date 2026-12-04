@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="../../vendor/autoload.php" colors="true" cacheResult="false">
+    <testsuites>
+        <testsuite name="Site Generator Wizard">
+            <directory suffix="Test.php">Tests/Unit/Wizard</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>
