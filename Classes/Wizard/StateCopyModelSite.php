@@ -61,7 +61,7 @@ class StateCopyModelSite extends StateBase implements SiteGeneratorStateInterfac
         $cmd['pages'][$modelPid]['copy'] = $sitePage;
 
         $this->dataHandler->start([], $cmd);
-        $this->dataHandler->copyTree = 999;
+        $this->dataHandler->BE_USER->uc['copyLevels'] = 999;
         $this->dataHandler->process_cmdmap();
 
         // Save mapping array merge in context : relation between original pid / new pid

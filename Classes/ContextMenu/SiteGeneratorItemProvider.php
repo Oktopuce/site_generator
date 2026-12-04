@@ -30,7 +30,7 @@ class SiteGeneratorItemProvider extends AbstractProvider
     protected ServerRequest $serverRequest;
 
     public function __construct(
-        private readonly SiteFinder $siteFinder
+        private readonly SiteFinder $siteFinder, private readonly UriBuilder $uriBuilder
     ) {
         parent::__construct();
     }
@@ -111,10 +111,7 @@ class SiteGeneratorItemProvider extends AbstractProvider
             'data-callback-module' => '@oktopuce/site-generator/context-menu-actions',
         ];
 
-        /** @var UriBuilder $uriBuilder */
-        $uriBuilder = GeneralUtility::makeInstance(UriBuilder::class);
-
-        $attributes['data-action-url'] = htmlspecialchars((string) $uriBuilder->buildUriFromRoute('tx_wizard_sitegenerator'));
+        $attributes['data-action-url'] = htmlspecialchars((string) $this->uriBuilder->buildUriFromRoute('tx_wizard_sitegenerator'));
 
         return $attributes;
     }

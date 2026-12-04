@@ -5,6 +5,13 @@
 Change log
 ==========
 
+v4.0.0
+------
+
+::
+
+   2026-12-04 [TASK] Upgrade to TYPO3 V14 (Commit a963171 by Florian Rival)
+
 v3.2.7
 ------
 

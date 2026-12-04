@@ -183,7 +183,7 @@ class StateUpdateTemplateHP extends StateBase implements SiteGeneratorStateInter
                 //                return implode(',', $listOfInt);
                 $newList = implode(',', $listOfInt);
                 if ($functionName) {
-                    $newList = "$functionName($newList)";
+                    return "$functionName($newList)";
                 }
                 return $newList;
             }
